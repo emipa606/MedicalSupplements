@@ -1,8 +1,9 @@
+using System.Linq;
 using Verse;
 
 namespace MSExotic;
 
-internal class MSHediffEffecter
+internal static class MSHediffEffecter
 {
     internal static void HediffEffect(HediffDef hediffdef, float SeverityToApply, Pawn pawn, BodyPartRecord part)
     {
@@ -48,20 +49,16 @@ internal class MSHediffEffecter
     private static bool ImmuneTo(Pawn pawn, HediffDef def)
     {
         var hediffs = pawn.health.hediffSet.hediffs;
-        foreach (var hediff in hediffs)
+        foreach (var curStage in hediffs.Select(hediff => hediff.CurStage))
         {
-            var curStage = hediff.CurStage;
             if (curStage?.makeImmuneTo == null)
             {
                 continue;
             }
 
-            foreach (var hediffDef in curStage.makeImmuneTo)
+            if (curStage.makeImmuneTo.Any(hediffDef => hediffDef == def))
             {
-                if (hediffDef == def)
-                {
-                    return true;
-                }
+                return true;
             }
         }
 

@@ -3,7 +3,7 @@ using Verse;
 
 namespace MSExotic;
 
-public class MSExoticDefOf
+public static class MSExoticDefOf
 {
     static MSExoticDefOf()
     {

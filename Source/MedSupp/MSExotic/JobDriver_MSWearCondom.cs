@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using Verse;
 using Verse.AI;
@@ -72,7 +73,7 @@ public class JobDriver_MSWearCondom : JobDriver
                 if (partnerInMyBed != null && partnerInMyBed.health.capacities.CanBeAwake)
                 {
                     var newLovin = new Job(JobDefOf.Lovin, partnerInMyBed, LovinBed);
-                    var jobs = actor.jobs;
+                    var jobs = actor?.jobs;
                     jobs?.jobQueue.EnqueueFirst(newLovin);
                 }
             }
@@ -93,14 +94,7 @@ public class JobDriver_MSWearCondom : JobDriver
             return null;
         }
 
-        foreach (var curOccupant in LovinBed.CurOccupants)
-        {
-            if (curOccupant != pawn && LovePartnerRelationUtility.LovePartnerRelationExists(pawn, curOccupant))
-            {
-                return curOccupant;
-            }
-        }
-
-        return null;
+        return LovinBed.CurOccupants.FirstOrDefault(curOccupant =>
+            curOccupant != pawn && LovePartnerRelationUtility.LovePartnerRelationExists(pawn, curOccupant));
     }
 }

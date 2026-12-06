@@ -6,7 +6,7 @@ using Verse.AI;
 namespace MSClarity;
 
 [HarmonyPatch(typeof(MentalState), "MentalStateTick")]
-public class MentalState_MentalStateTick
+public static class MentalState_MentalStateTick
 {
     public static bool Prefix(MentalState __instance)
     {

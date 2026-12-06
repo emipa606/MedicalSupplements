@@ -3,7 +3,7 @@ using Verse;
 
 namespace MSRegen;
 
-public class MSRegenUtility
+public static class MSRegenUtility
 {
     internal static bool ImmuneTo(Pawn pawn, HediffDef def, out List<string> Immunities)
     {

@@ -52,15 +52,13 @@ public class HediffComp_HealPermanentWounds : HediffComp
     public override void CompPostTick(ref float severityAdjustment)
     {
         ticksToHeal--;
-        if (ticksToHeal >= 240000)
+        switch (ticksToHeal)
         {
-            ResetTicksToHeal();
-            return;
-        }
-
-        if (ticksToHeal > 0)
-        {
-            return;
+            case >= 240000:
+                ResetTicksToHeal();
+                return;
+            case > 0:
+                return;
         }
 
         TryHealRandomPermanentWound();
@@ -118,30 +116,33 @@ public class HediffComp_HealPermanentWounds : HediffComp
     {
         if (Pawn.RaceProps.Humanlike)
         {
-            if (Pawn.ageTracker.AgeBiologicalYears > 25)
+            switch (Pawn.ageTracker.AgeBiologicalYears)
             {
-                Pawn.ageTracker.AgeBiologicalTicks.TicksToPeriod(out var biologicalYears,
-                    out var biologicalQuadrums, out var biologicalDays, out _);
-                var ageBefore = "AgeBiological".Translate(biologicalYears, biologicalQuadrums, biologicalDays);
-                var diffFromOptimalAge = Pawn.ageTracker.AgeBiologicalTicks - 90000000L;
-                Pawn.ageTracker.AgeBiologicalTicks -= (long)(diffFromOptimalAge * 0.05f);
-                Pawn.ageTracker.AgeBiologicalTicks.TicksToPeriod(out biologicalYears, out biologicalQuadrums,
-                    out biologicalDays, out _);
-                var ageAfter = "AgeBiological".Translate(biologicalYears, biologicalQuadrums, biologicalDays);
-                if (!Pawn.IsColonist || !Settings.Get().showAgingMessages)
+                case > 25:
                 {
-                    return;
-                }
+                    Pawn.ageTracker.AgeBiologicalTicks.TicksToPeriod(out var biologicalYears,
+                        out var biologicalQuadrums, out var biologicalDays, out _);
+                    var ageBefore = "AgeBiological".Translate(biologicalYears, biologicalQuadrums, biologicalDays);
+                    var diffFromOptimalAge = Pawn.ageTracker.AgeBiologicalTicks - 90000000L;
+                    Pawn.ageTracker.AgeBiologicalTicks -= (long)(diffFromOptimalAge * 0.05f);
+                    Pawn.ageTracker.AgeBiologicalTicks.TicksToPeriod(out biologicalYears, out biologicalQuadrums,
+                        out biologicalDays, out _);
+                    var ageAfter = "AgeBiological".Translate(biologicalYears, biologicalQuadrums, biologicalDays);
+                    if (!Pawn.IsColonist || !Settings.Get().showAgingMessages)
+                    {
+                        return;
+                    }
 
-                Messages.Message("MessageAgeReduced".Translate(Pawn.Label, ageBefore, ageAfter),
-                    MessageTypeDefOf.PositiveEvent);
-                Messages.Message(
-                    "MessageAgeReduced".Translate(parent.LabelCap, Pawn.Label, ageBefore, ageAfter), Pawn,
-                    MessageTypeDefOf.PositiveEvent);
-            }
-            else if (Pawn.ageTracker.AgeBiologicalYears < 25)
-            {
-                Pawn.ageTracker.AgeBiologicalTicks += 900000L;
+                    Messages.Message("MessageAgeReduced".Translate(Pawn.Label, ageBefore, ageAfter),
+                        MessageTypeDefOf.PositiveEvent);
+                    Messages.Message(
+                        "MessageAgeReduced".Translate(parent.LabelCap, Pawn.Label, ageBefore, ageAfter), Pawn,
+                        MessageTypeDefOf.PositiveEvent);
+                    break;
+                }
+                case < 25:
+                    Pawn.ageTracker.AgeBiologicalTicks += 900000L;
+                    break;
             }
         }
         else

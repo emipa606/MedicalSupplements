@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MSBulkMedicine.label>Изготовить медикаменты оптом</MSBulkMedicine.label>
   <MSBulkMedicine.description>Изготовить 5 медикаментов.</MSBulkMedicine.description>
@@ -12,7 +12,6 @@
   <MakeMSRessurectorMechSerum.label>Изготовить сыворотку воскрешения</MakeMSRessurectorMechSerum.label>
   <MakeMSRessurectorMechSerum.description>Изготовить 1 сыворотку воскрешения</MakeMSRessurectorMechSerum.description>
   <MakeMSRessurectorMechSerum.jobString>Изготавливает сыворотку воскрешения.</MakeMSRessurectorMechSerum.jobString>
-  <MakeMSNTMechSerum.jobString>Изготавливает нейротренер.</MakeMSNTMechSerum.jobString>
   <MakeMSNTMechSerumShooting.label>Изготовить нейротренер (Дальный бой)</MakeMSNTMechSerumShooting.label>
   <MakeMSNTMechSerumShooting.description>Изготовить 1 нейротренер (Дальный бой)</MakeMSNTMechSerumShooting.description>
   <MakeMSNTMechSerumMelee.label>Изготовить нейротренер (Ближний бой)</MakeMSNTMechSerumMelee.label>

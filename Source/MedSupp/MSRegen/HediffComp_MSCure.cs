@@ -39,26 +39,26 @@ public class HediffComp_MSCure : HediffComp
 
     public override void CompPostTick(ref float severityAdjustment)
     {
-        if (curing && ticksToCure > 0)
+        switch (curing)
         {
-            ticksToCure--;
-            return;
-        }
-
-        if (curing)
-        {
-            parent.Severity = 0f;
-            if (parent != null)
+            case true when ticksToCure > 0:
+                ticksToCure--;
+                return;
+            case true:
             {
-                var pawn = Pawn;
-                var health = pawn?.health;
-                health?.RemoveHediff(parent);
-            }
+                parent.Severity = 0f;
+                if (parent != null)
+                {
+                    var pawn = Pawn;
+                    var health = pawn?.health;
+                    health?.RemoveHediff(parent);
+                }
 
-            Messages.Message(
-                "MSRegen.CureMsg".Translate(Pawn.LabelShort.CapitalizeFirst(), Def.label.CapitalizeFirst()), Pawn,
-                MessageTypeDefOf.PositiveEvent);
-            return;
+                Messages.Message(
+                    "MSRegen.CureMsg".Translate(Pawn.LabelShort.CapitalizeFirst(), Def.label.CapitalizeFirst()), Pawn,
+                    MessageTypeDefOf.PositiveEvent);
+                return;
+            }
         }
 
         if (!MSRegenUtility.ImmuneTo(Pawn, Def, out var Immunities))
@@ -66,14 +66,7 @@ public class HediffComp_MSCure : HediffComp
             return;
         }
 
-        var ImmunitiesAsCure = 0;
-        foreach (var s in Immunities)
-        {
-            if (s != "MSCondom_High")
-            {
-                ImmunitiesAsCure++;
-            }
-        }
+        var ImmunitiesAsCure = Immunities.Count(immunity => immunity != "MSCondom_High");
 
         if (ImmunitiesAsCure <= 0)
         {

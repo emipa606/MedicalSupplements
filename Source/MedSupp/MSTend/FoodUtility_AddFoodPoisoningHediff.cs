@@ -6,7 +6,7 @@ using Verse;
 namespace MSTend;
 
 [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.AddFoodPoisoningHediff))]
-public class FoodUtility_AddFoodPoisoningHediff
+public static class FoodUtility_AddFoodPoisoningHediff
 {
     [HarmonyPriority(800)]
     public static bool Prefix(Pawn pawn)
@@ -31,12 +31,9 @@ public class FoodUtility_AddFoodPoisoningHediff
                 continue;
             }
 
-            foreach (var hediffDef in curStage.makeImmuneTo)
+            if (curStage.makeImmuneTo.Any(hediffDef => hediffDef == FPdef))
             {
-                if (hediffDef == FPdef)
-                {
-                    return true;
-                }
+                return true;
             }
         }
 

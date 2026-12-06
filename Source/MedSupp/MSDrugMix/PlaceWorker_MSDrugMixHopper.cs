@@ -6,7 +6,7 @@ namespace MSDrugMix;
 public class PlaceWorker_MSDrugMixHopper : PlaceWorker
 {
     public override AcceptanceReport AllowsPlacing(BuildableDef checkingDef, IntVec3 loc, Rot4 rot, Map map,
-        Thing thingToIgnore = null, Thing thingy = null)
+        Thing thingToIgnore = null, Thing thing = null)
     {
         for (var i = 0; i < 4; i++)
         {
@@ -17,13 +17,11 @@ public class PlaceWorker_MSDrugMixHopper : PlaceWorker
             }
 
             var thingList = c.GetThingList(map);
-            foreach (var thing in thingList)
+            if (thingList.Any(listThing =>
+                    GenConstruct.BuiltDefOf(listThing.def) is ThingDef { building: not null, defName: "MSDrugMixer" } &&
+                    IsCorrectSide(listThing, c)))
             {
-                if (GenConstruct.BuiltDefOf(thing.def) is ThingDef { building: not null, defName: "MSDrugMixer" } &&
-                    IsCorrectSide(thing, c))
-                {
-                    return true;
-                }
+                return true;
             }
         }
 

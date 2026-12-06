@@ -41,7 +41,7 @@ public static class MSSkillChanger
 
                 var num2 = num;
                 var num3 = 20;
-                if ((num2.GetValueOrDefault() >= num3) & (num2 != null))
+                if (num2.GetValueOrDefault() >= num3 && num2 != null)
                 {
                     numCants++;
                 }

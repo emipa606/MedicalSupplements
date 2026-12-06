@@ -6,7 +6,7 @@ using Verse.AI;
 namespace MSExotic;
 
 [HarmonyPatch(typeof(JobGiver_DoLovin), "TryGiveJob")]
-public class JobGiver_DoLovin_TryGiveJob
+public static class JobGiver_DoLovin_TryGiveJob
 {
     public static void Postfix(ref Job __result, Pawn pawn)
     {

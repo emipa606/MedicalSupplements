@@ -130,4 +130,4 @@ Erdnussbrot - German translation.
 
  
 
-[![Image](https://img.shields.io/github/v/release/emipa606/MedicalSupplements?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2195037369) | tags: drug production, medical research
+[![Image](https://img.shields.io/github/v/release/emipa606/MedicalSupplements?label=latest%20version&style=plastic&color=9f1111&labelColor=black)](https://steamcommunity.com/sharedfiles/filedetails/changelog/2195037369) | drug production, medical research

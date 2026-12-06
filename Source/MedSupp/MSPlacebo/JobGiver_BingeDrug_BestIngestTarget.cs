@@ -7,7 +7,7 @@ using Verse.AI;
 namespace MSPlacebo;
 
 [HarmonyPatch(typeof(JobGiver_BingeDrug), "BestIngestTarget")]
-public class JobGiver_BingeDrug_BestIngestTarget
+public static class JobGiver_BingeDrug_BestIngestTarget
 {
     public static bool Prefix(ref Thing __result, Pawn pawn)
     {

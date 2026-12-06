@@ -76,23 +76,35 @@ public class HediffComp_MSRegen : HediffComp
         {
             foreach (var hediff in hediffs)
             {
-                if (Def.defName == "MSRimBurnEazeHigh")
+                switch (Def.defName)
                 {
-                    if (hediff.def == burn)
+                    case "MSRimBurnEazeHigh":
                     {
-                        candidates.Add(hediff);
+                        if (hediff.def == burn)
+                        {
+                            candidates.Add(hediff);
+                        }
+
+                        break;
                     }
-                }
-                else if (Def.defName == "MSBattleStim_High")
-                {
-                    if (MSIsRegenInjury(hediff))
+                    case "MSBattleStim_High":
                     {
-                        candidates.Add(hediff);
+                        if (MSIsRegenInjury(hediff))
+                        {
+                            candidates.Add(hediff);
+                        }
+
+                        break;
                     }
-                }
-                else if (hediff.IsPermanent())
-                {
-                    candidates.Add(hediff);
+                    default:
+                    {
+                        if (hediff.IsPermanent())
+                        {
+                            candidates.Add(hediff);
+                        }
+
+                        break;
+                    }
                 }
             }
         }

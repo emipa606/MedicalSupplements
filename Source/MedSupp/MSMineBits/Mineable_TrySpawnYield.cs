@@ -7,7 +7,7 @@ using Verse;
 namespace MSMineBits;
 
 [HarmonyPatch(typeof(Mineable), "TrySpawnYield", typeof(Map), typeof(bool), typeof(Pawn))]
-public class Mineable_TrySpawnYield
+public static class Mineable_TrySpawnYield
 {
     public static void Postfix(ref Mineable __instance, Map map, Pawn pawn)
     {
@@ -24,22 +24,15 @@ public class Mineable_TrySpawnYield
 
         var mineable = __instance;
         object obj;
-        if (mineable == null)
+        var def = mineable.def;
+        if (def == null)
         {
             obj = null;
         }
         else
         {
-            var def = mineable.def;
-            if (def == null)
-            {
-                obj = null;
-            }
-            else
-            {
-                var building = def.building;
-                obj = building?.mineableThing;
-            }
+            var building = def.building;
+            obj = building?.mineableThing;
         }
 
         if (obj == null && !isSource)
@@ -63,22 +56,15 @@ public class Mineable_TrySpawnYield
 
         var mineable2 = __instance;
         ThingDef defSource;
-        if (mineable2 == null)
+        var def2 = mineable2.def;
+        if (def2 == null)
         {
             defSource = null;
         }
         else
         {
-            var def2 = mineable2.def;
-            if (def2 == null)
-            {
-                defSource = null;
-            }
-            else
-            {
-                var building2 = def2.building;
-                defSource = building2?.mineableThing;
-            }
+            var building2 = def2.building;
+            defSource = building2?.mineableThing;
         }
 
         if (!MSBitsUtility.GetIsBitsSource(defSource, isSource, pawn, out var bitsdef,

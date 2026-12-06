@@ -2,7 +2,7 @@ using Verse;
 
 namespace MSMineBits;
 
-public class MSBitsUtility
+public static class MSBitsUtility
 {
     public const string ChunkGranite = "ChunkGranite";
 

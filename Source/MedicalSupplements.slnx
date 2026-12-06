@@ -8,4 +8,136 @@
   <Project Path="MedSupp/MedSupp.csproj" />
   <Project Path="MSLHM/MSLHM.csproj" />
   <Project Path="MSOptions/MSOptions.csproj" />
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/Patch_ChildSchLrn.xml" />
+    <File Path="../1.7/Patches/Patch_DO_MSDrugs.xml" />
+    <File Path="../1.7/Patches/Patch_ElectricStoneTable.xml" />
+    <File Path="../1.7/Patches/Patch_FRMT.xml" />
+    <File Path="../1.7/Patches/Patch_GG.xml" />
+    <File Path="../1.7/Patches/Patch_RimPlas.xml" />
+    <File Path="../1.7/Patches/Patches_BloodRot.xml" />
+    <File Path="../1.7/Patches/Patches_Clarity_DO.xml" />
+    <File Path="../1.7/Patches/Patches_Clarity.xml" />
+    <File Path="../1.7/Patches/Patches_DrugCabinet_Fridge.xml" />
+    <File Path="../1.7/Patches/Patches_DrugCabinet.xml" />
+    <File Path="../1.7/Patches/Patches_Immunities.xml" />
+    <File Path="../1.7/Patches/Patches_MS_DStand.xml" />
+    <File Path="../1.7/Patches/Patches_MS_Supply_Drop.xml" />
+    <File Path="../1.7/Patches/Patches_MSTend.xml" />
+    <File Path="../1.7/Patches/Patches_MSVitamins.xml" />
+    <File Path="../1.7/Patches/Patches_RC2MS.xml" />
+    <File Path="../1.7/Patches/Patches_RFF.xml" />
+    <File Path="../1.7/Patches/Patches_SD_Addons.xml" />
+    <File Path="../1.7/Patches/Patches_Seeds_Please.xml" />
+    <File Path="../1.7/Patches/Patches_SparklingWorlds.xml" />
+    <File Path="../1.7/Patches/Patches_Vanilla.xml" />
+    <File Path="../1.7/Patches/Patches_VFE_MM.xml" />
+    <File Path="../1.7/Patches/Patches_VFE_PRD.xml" />
+    <File Path="../1.7/Patches/Patches_VGPMS.xml" />
+    <File Path="../1.7/Patches/Patches_VPE.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/SulphurBased/">
+    <File Path="../1.7/Defs/Drugs/SulphurBased/Defs_Ethanol.xml" />
+    <File Path="../1.7/Defs/Drugs/SulphurBased/Defs_Hydrochloric_Acid.xml" />
+    <File Path="../1.7/Defs/Drugs/SulphurBased/Defs_Hydrogen_Peroxide.xml" />
+    <File Path="../1.7/Defs/Drugs/SulphurBased/Defs_Sulphur.xml" />
+    <File Path="../1.7/Defs/Drugs/SulphurBased/Defs_Sulphuric_Acid.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/LHM_Keys.xml" />
+    <File Path="../Languages/English/Keyed/MSLanguage.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/Generic/">
+    <File Path="../1.7/Defs/Drugs/Generic/Defs_Androgen.xml" />
+    <File Path="../1.7/Defs/Drugs/Generic/Defs_Antinites.xml" />
+    <File Path="../1.7/Defs/Drugs/Generic/Defs_Metasis.xml" />
+    <File Path="../1.7/Defs/Drugs/Generic/Defs_MultiVitamins.xml" />
+    <File Path="../1.7/Defs/Drugs/Generic/Defs_Rimoxicillin.xml" />
+    <File Path="../1.7/Defs/Drugs/Generic/Defs_Scrubnites.xml" />
+    <File Path="../1.7/Defs/Drugs/Generic/Defs_Travel_Pill.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Jobs/">
+    <File Path="../1.7/Defs/Jobs/Defs_Job_MSCondom.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/OpiumBased/">
+    <File Path="../1.7/Defs/Drugs/OpiumBased/Defs_Opiates.xml" />
+    <File Path="../1.7/Defs/Drugs/OpiumBased/Defs_Opium.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/LithiumBased/">
+    <File Path="../1.7/Defs/Drugs/LithiumBased/Defs_Clarity.xml" />
+    <File Path="../1.7/Defs/Drugs/LithiumBased/Defs_LithiumSalts.xml" />
+    <File Path="../1.7/Defs/Drugs/LithiumBased/Defs_Placebo.xml" />
+    <File Path="../1.7/Defs/Drugs/LithiumBased/Defs_RimSnooze.xml" />
+    <File Path="../1.7/Defs/Drugs/LithiumBased/Defs_Unhook.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Categories/">
+    <File Path="../1.7/Defs/Categories/Defs_MS_Categories.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/">
+    <File Path="../1.7/Defs/Drugs/Defs_MSDrugs_Base.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Exotic/">
+    <File Path="../1.7/Defs/Exotic/Defs_MedSupplyFlare.xml" />
+    <File Path="../1.7/Defs/Exotic/Defs_Mercury.xml" />
+    <File Path="../1.7/Defs/Exotic/Defs_MSExotic.xml" />
+    <File Path="../1.7/Defs/Exotic/Defs_Perpetuity.xml" />
+    <File Path="../1.7/Defs/Exotic/Defs_Stims_Hediff.xml" />
+    <File Path="../1.7/Defs/Exotic/Defs_Stims.xml" />
+    <File Path="../1.7/Defs/Exotic/Defs_Transcendance.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Vanilla/">
+    <File Path="../1.7/Defs/Vanilla/Defs_Recipe_Vanilla.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Buildings/">
+    <File Path="../1.7/Defs/Buildings/Defs_MS_DStand.xml" />
+    <File Path="../1.7/Defs/Buildings/Defs_MSDrugCabinet.xml" />
+    <File Path="../1.7/Defs/Buildings/Defs_MSDrugMix.xml" />
+    <File Path="../1.7/Defs/Buildings/Defs_MSMedicalMat.xml" />
+    <File Path="../1.7/Defs/Buildings/Defs_MSStimLab.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/SoundDefs/">
+    <File Path="../1.7/Defs/SoundDefs/Sounds_MSDrugMixer.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Research/">
+    <File Path="../1.7/Defs/Research/Research_MSExotic.xml" />
+    <File Path="../1.7/Defs/Research/Research_MSMedicalMat.xml" />
+    <File Path="../1.7/Defs/Research/Research_OPs_items.xml" />
+    <File Path="../1.7/Defs/Research/ResearchProject_Drugs.xml" />
+    <File Path="../1.7/Defs/Research/ResearchProject_Stims.xml" />
+    <File Path="../1.7/Defs/Research/ResearchProject_UltraMeds.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/VincaBased/">
+    <File Path="../1.7/Defs/Drugs/VincaBased/Defs_Vinacol.xml" />
+    <File Path="../1.7/Defs/Drugs/VincaBased/Defs_Vinca.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/GlycerolBased/">
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_Antitox.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_Glycerol.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_Inhaler.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_MSAspirin.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_MSFireThroat.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_MSSmellingSalts.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_RimProPlus.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Defs_Rimzac.xml" />
+    <File Path="../1.7/Defs/Drugs/GlycerolBased/Recipes_Glycerol.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Medicine/">
+    <File Path="../1.7/Defs/Medicine/Defs_Bandages.xml" />
+    <File Path="../1.7/Defs/Medicine/Defs_MSMedicalMat_Items.xml" />
+    <File Path="../1.7/Defs/Medicine/Defs_OPs_items.xml" />
+    <File Path="../1.7/Defs/Medicine/RecipeDefs_MSMedicalMat_Items.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Drugs/PhenolBased/">
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_Contacts.xml" />
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_Phenol.xml" />
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_RimBurneaze.xml" />
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_Rimcetamol.xml" />
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_Rimedicrem.xml" />
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_Rimpeptic.xml" />
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_Rimtarol.xml" />
+    <File Path="../1.7/Defs/Drugs/PhenolBased/Defs_Wipes.xml" />
+  </Folder>
 </Solution>

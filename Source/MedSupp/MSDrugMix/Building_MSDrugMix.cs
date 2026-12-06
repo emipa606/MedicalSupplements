@@ -12,17 +12,27 @@ public class Building_MSDrugMix : Building
 {
     private static readonly string UITexPath = "Things/Building/Misc/MSDrugMixer/UI/";
 
+    [NoTranslate] private readonly string EndLimitPath = "Limit_icon";
+
+    [NoTranslate] private readonly string FrontLimitPath = $"{UITexPath}StockLimits/MSDrugMixerStock";
+
     [NoTranslate] private readonly string chemicalTexPath = $"{UITexPath}MSDrugsMixerChem_Icon";
 
     [NoTranslate] private readonly string debugTexPath = $"{UITexPath}MSDrugsMixerDebug_Icon";
 
     private readonly float effeciencyFactor = 0.95f;
 
-    [NoTranslate] private readonly string EndLimitPath = "Limit_icon";
-
-    [NoTranslate] private readonly string FrontLimitPath = $"{UITexPath}StockLimits/MSDrugMixerStock";
-
     [NoTranslate] private readonly string produceTexPath = $"{UITexPath}MSDrugsMixerProduce_Icon";
+
+    private ThingDef MixerThingDef;
+
+    private int NumProd;
+
+    private int ProdWorkTicks;
+
+    private int StockLimit;
+
+    private int TotalProdWorkTicks;
 
     private List<IntVec3> cachedAdjCellsCardinal;
 
@@ -30,19 +40,9 @@ public class Building_MSDrugMix : Building
 
     private bool isProducing;
 
-    private ThingDef MixerThingDef;
-
     private Sustainer mixSustainer;
 
-    private int NumProd;
-
     private CompPowerTrader powerComp;
-
-    private int ProdWorkTicks;
-
-    private int StockLimit;
-
-    private int TotalProdWorkTicks;
 
     private List<IntVec3> AdjCellsCardinalInBounds
     {
@@ -107,76 +107,85 @@ public class Building_MSDrugMix : Building
 
             mixSustainer.Maintain();
         }
-        else if (isProducing && NumProd > 0 && MixerThingDef != null)
+        else
         {
-            if (debug)
+            switch (isProducing)
             {
-                Log.Message($"Production point: {MixerThingDef.defName} : {ProdWorkTicks}");
-            }
-
-            if (ValidateOutput(MixerThingDef, out var hasSpace, out var candidatesOut) && hasSpace > 0)
-            {
-                if (hasSpace >= NumProd)
+                case true when NumProd > 0 && MixerThingDef != null:
                 {
                     if (debug)
                     {
-                        Log.Message($"Ejecting: {MixerThingDef.defName} : {NumProd}");
+                        Log.Message($"Production point: {MixerThingDef.defName} : {ProdWorkTicks}");
                     }
 
-                    MixerEject(MixerThingDef, NumProd, candidatesOut, out var Surplus);
-                    NumProd = Surplus;
+                    if (ValidateOutput(MixerThingDef, out var hasSpace, out var candidatesOut) && hasSpace > 0)
+                    {
+                        if (hasSpace >= NumProd)
+                        {
+                            if (debug)
+                            {
+                                Log.Message($"Ejecting: {MixerThingDef.defName} : {NumProd}");
+                            }
+
+                            MixerEject(MixerThingDef, NumProd, candidatesOut, out var Surplus);
+                            NumProd = Surplus;
+                        }
+                        else
+                        {
+                            if (debug)
+                            {
+                                Log.Message($"Ejecting: {MixerThingDef.defName} : {hasSpace}");
+                            }
+
+                            MixerEject(MixerThingDef, hasSpace, candidatesOut, out var Surplus2);
+                            NumProd -= hasSpace - Surplus2;
+                        }
+                    }
+
+                    if (NumProd == 0)
+                    {
+                        TotalProdWorkTicks = 0;
+                    }
+
+                    break;
                 }
-                else
+                case true when MixerThingDef != null && ValidateRecipe(MixerThingDef, out var UseMax,
+                    out var RecipeList, out var minProd, out var maxProd, out var ticks):
                 {
                     if (debug)
                     {
-                        Log.Message($"Ejecting: {MixerThingDef.defName} : {hasSpace}");
+                        Log.Message($"StartProduction: {MixerThingDef.defName} :  RCP Items: {RecipeList.Count}");
                     }
 
-                    MixerEject(MixerThingDef, hasSpace, candidatesOut, out var Surplus2);
-                    NumProd -= hasSpace - Surplus2;
+                    if (RecipeList.Count <= 0)
+                    {
+                        return;
+                    }
+
+                    for (var i = 0; i < RecipeList.Count; i++)
+                    {
+                        var recipeThingDef = RecipeList[i].def;
+                        var num = UseMax ? RecipeList[i].Max : RecipeList[i].Min;
+
+                        if (debug)
+                        {
+                            Log.Message($"Removing: {(UseMax ? "Max" : "Min")}: {num} ({recipeThingDef.defName})");
+                        }
+
+                        RemoveRecipeItems(recipeThingDef, num);
+                    }
+
+                    NumProd = minProd;
+                    if (UseMax)
+                    {
+                        NumProd = maxProd;
+                    }
+
+                    ProdWorkTicks = (int)(ticks * effeciencyFactor * NumProd);
+                    TotalProdWorkTicks = ProdWorkTicks;
+                    break;
                 }
             }
-
-            if (NumProd == 0)
-            {
-                TotalProdWorkTicks = 0;
-            }
-        }
-        else if (isProducing && MixerThingDef != null && ValidateRecipe(MixerThingDef, out var UseMax,
-                     out var RecipeList, out var minProd, out var maxProd, out var ticks))
-        {
-            if (debug)
-            {
-                Log.Message($"StartProduction: {MixerThingDef.defName} :  RCP Items: {RecipeList.Count}");
-            }
-
-            if (RecipeList.Count <= 0)
-            {
-                return;
-            }
-
-            for (var i = 0; i < RecipeList.Count; i++)
-            {
-                var recipeThingDef = RecipeList[i].def;
-                var num = UseMax ? RecipeList[i].Max : RecipeList[i].Min;
-
-                if (debug)
-                {
-                    Log.Message($"Removing: {(UseMax ? "Max" : "Min")}: {num} ({recipeThingDef.defName})");
-                }
-
-                RemoveRecipeItems(recipeThingDef, num);
-            }
-
-            NumProd = minProd;
-            if (UseMax)
-            {
-                NumProd = maxProd;
-            }
-
-            ProdWorkTicks = (int)(ticks * effeciencyFactor * NumProd);
-            TotalProdWorkTicks = ProdWorkTicks;
         }
     }
 
@@ -209,12 +218,13 @@ public class Building_MSDrugMix : Building
 
             var founditem = false;
             var blocked = false;
+            int canPlace;
             foreach (var thing in thingList)
             {
                 if (thing.def == t)
                 {
                     founditem = true;
-                    var canPlace = thing.def.stackLimit - thing.stackCount;
+                    canPlace = thing.def.stackLimit - thing.stackCount;
                     if (canPlace <= 0)
                     {
                         continue;
@@ -244,30 +254,28 @@ public class Building_MSDrugMix : Building
                 continue;
             }
 
+            canPlace = t.stackLimit;
+            var newProduct = ThingMaker.MakeThing(t);
+            if (!candidatesout[i].Position.IsValidStorageFor(candidatesout[i].Map, newProduct))
             {
-                var canPlace = t.stackLimit;
-                var newProduct = ThingMaker.MakeThing(t);
-                if (!candidatesout[i].Position.IsValidStorageFor(candidatesout[i].Map, newProduct))
-                {
-                    continue;
-                }
-
-                if (canPlace >= numProducts)
-                {
-                    newProduct.stackCount = numProducts;
-                    remaining -= numProducts;
-                    numProducts = 0;
-                }
-                else
-                {
-                    newProduct.stackCount = canPlace;
-                    numProducts -= canPlace;
-                    remaining -= canPlace;
-                }
-
-                GenPlace.TryPlaceThing(newProduct, candidatesout[i].Position, candidatesout[i].Map,
-                    ThingPlaceMode.Direct, out _);
+                continue;
             }
+
+            if (canPlace >= numProducts)
+            {
+                newProduct.stackCount = numProducts;
+                remaining -= numProducts;
+                numProducts = 0;
+            }
+            else
+            {
+                newProduct.stackCount = canPlace;
+                numProducts -= canPlace;
+                remaining -= canPlace;
+            }
+
+            GenPlace.TryPlaceThing(newProduct, candidatesout[i].Position, candidatesout[i].Map,
+                ThingPlaceMode.Direct, out _);
         }
     }
 

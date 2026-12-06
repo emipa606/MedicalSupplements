@@ -4,7 +4,7 @@ using Verse;
 
 namespace MSExotic;
 
-public class MSExoticUtility
+public static class MSExoticUtility
 {
     public static void DoMSImmunisation(Pawn p, ThingDef t)
     {
@@ -27,7 +27,7 @@ public class MSExoticUtility
 
             var num2 = num;
             var num3 = -1;
-            if ((num2.GetValueOrDefault() == num3) & (num2 != null))
+            if (num2.GetValueOrDefault() == num3 && num2 != null)
             {
                 Sickly = true;
             }
@@ -83,7 +83,7 @@ public class MSExoticUtility
 
             var num2 = num;
             var num3 = 1;
-            if ((num2.GetValueOrDefault() == num3) & (num2 != null))
+            if (num2.GetValueOrDefault() == num3 && num2 != null)
             {
                 Passed = false;
                 Reason = "MSExotic.AlreadyHasImmunity".Translate(p.LabelShort.CapitalizeFirst());
@@ -173,7 +173,7 @@ public class MSExoticUtility
 
             var num2 = num;
             var num3 = 0;
-            if ((num2.GetValueOrDefault() <= num3) & (num2 != null))
+            if (num2.GetValueOrDefault() <= num3 && num2 != null)
             {
                 Passed = false;
                 Reason = "MSExotic.HasNoPsychSensitivity".Translate(p.LabelShort.CapitalizeFirst());
@@ -247,7 +247,7 @@ public class MSExoticUtility
 
                 var num2 = num;
                 var num3 = 20;
-                if (!((num2.GetValueOrDefault() < num3) & (num2 != null)))
+                if (!(num2.GetValueOrDefault() < num3 && num2 != null))
                 {
                     continue;
                 }
@@ -255,7 +255,7 @@ public class MSExoticUtility
                 var skills3 = p.skills;
                 num2 = skills3 != null ? new int?(skills3.GetSkill(skillDef).Level) : null;
                 num3 = 0;
-                if ((num2.GetValueOrDefault() > num3) & (num2 != null))
+                if (num2.GetValueOrDefault() > num3 && num2 != null)
                 {
                     candidates.Add(skillDef);
                 }

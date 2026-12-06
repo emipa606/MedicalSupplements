@@ -4,7 +4,7 @@ using Verse;
 namespace MSTend;
 
 [HarmonyPatch(typeof(Hediff), nameof(Hediff.TendableNow))]
-public class Hediff_TendableNow
+public static class Hediff_TendableNow
 {
     public static void Postfix(ref Hediff __instance, ref bool __result, bool ignoreTimer = false)
     {

@@ -69,12 +69,18 @@ public class MSHediffComp_TendDuration : HediffComp_SeverityModifierBase
 
             if (TProps.showTendQuality)
             {
-                var text =
-                    parent.Part != null && parent.Part.def.IsSolid(parent.Part, Pawn.health.hediffSet.hediffs)
-                        ? TProps.labelSolidTendedWell
-                        : parent.Part is not { depth: BodyPartDepth.Inside }
-                            ? TProps.labelTendedWell
-                            : TProps.labelTendedWellInner;
+                string text;
+                if (parent.Part != null && parent.Part.def.IsSolid(parent.Part, Pawn.health.hediffSet.hediffs))
+                {
+                    text = TProps.labelSolidTendedWell;
+                }
+                else
+                {
+                    text = parent.Part is not { depth: BodyPartDepth.Inside }
+                        ? TProps.labelTendedWell
+                        : TProps.labelTendedWellInner;
+                }
+
                 if (text != null)
                 {
                     stringBuilder.AppendLine($"{text.CapitalizeFirst()} (" + "Quality".Translate().ToLower() +
@@ -148,7 +154,7 @@ public class MSHediffComp_TendDuration : HediffComp_SeverityModifierBase
         if (MShediffToCure.def.cureAllAtOnceIfCuredByItem)
         {
             var num = 0;
-            for (;;)
+            while (true)
             {
                 num++;
                 if (num > 10000)
@@ -159,16 +165,13 @@ public class MSHediffComp_TendDuration : HediffComp_SeverityModifierBase
                 var firstHediffOfDef = pawn.health.hediffSet.GetFirstHediffOfDef(MShediffToCure.def);
                 if (firstHediffOfDef == null)
                 {
-                    goto IL_62;
+                    break;
                 }
 
                 pawn.health.RemoveHediff(firstHediffOfDef);
             }
-
-            Log.Error("Too many iterations.");
         }
 
-        IL_62:
         Messages.Message(
             $"{pawn.Label.CapitalizeFirst()}'s condition of {MShediffToCure.LabelBase.CapitalizeFirst()} has been cured by {MShediffCuredBy.LabelBase.CapitalizeFirst()}",
             pawn,
@@ -363,7 +366,7 @@ public class MSHediffComp_TendDuration : HediffComp_SeverityModifierBase
                         tendQuality >= MSRimpepticCureTend &&
                         Rand.Range(0f, 1f - (tendQuality - MSRimpepticCureTend)) <= MSRimpepticCureLevel)
                     {
-                        var MSHediffGWToGo = MShedSet.GetFirstHediffOfDef(HediffDef.Named("GutWorms"));
+                        var MSHediffGWToGo = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("GutWorms"));
                         if (MSHediffGWToGo != null)
                         {
                             MSCure(MSHediffGWToGo, MSCheckRimpeptic);
@@ -428,29 +431,35 @@ public class MSHediffComp_TendDuration : HediffComp_SeverityModifierBase
             }
         }
 
-        if (Def.defName == "FibrousMechanites")
+        switch (Def.defName)
         {
-            var MSCheckAntinites = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("MSAntinitesHigh"));
-            if (MSCheckAntinites != null)
+            case "FibrousMechanites":
             {
-                var MSHediffFMToGo = MShedSet.GetFirstHediffOfDef(HediffDef.Named("FibrousMechanites"));
-                if (MSHediffFMToGo != null)
+                var MSCheckAntinites = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("MSAntinitesHigh"));
+                if (MSCheckAntinites != null)
                 {
-                    MSCure(MSHediffFMToGo, MSCheckAntinites);
+                    var MSHediffFMToGo = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("FibrousMechanites"));
+                    if (MSHediffFMToGo != null)
+                    {
+                        MSCure(MSHediffFMToGo, MSCheckAntinites);
+                    }
                 }
-            }
-        }
 
-        if (Def.defName == "SensoryMechanites")
-        {
-            var MSCheckAntinites2 = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("MSAntinitesHigh"));
-            if (MSCheckAntinites2 != null)
+                break;
+            }
+            case "SensoryMechanites":
             {
-                var MSHediffSMToGo = MShedSet.GetFirstHediffOfDef(HediffDef.Named("SensoryMechanites"));
-                if (MSHediffSMToGo != null)
+                var MSCheckAntinites2 = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("MSAntinitesHigh"));
+                if (MSCheckAntinites2 != null)
                 {
-                    MSCure(MSHediffSMToGo, MSCheckAntinites2);
+                    var MSHediffSMToGo = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("SensoryMechanites"));
+                    if (MSHediffSMToGo != null)
+                    {
+                        MSCure(MSHediffSMToGo, MSCheckAntinites2);
+                    }
                 }
+
+                break;
             }
         }
 
@@ -465,7 +474,7 @@ public class MSHediffComp_TendDuration : HediffComp_SeverityModifierBase
             return;
         }
 
-        var MSHediffSMToGo2 = MShedSet.GetFirstHediffOfDef(HediffDef.Named("LymphaticMechanites"));
+        var MSHediffSMToGo2 = MShedSet?.GetFirstHediffOfDef(HediffDef.Named("LymphaticMechanites"));
         if (MSHediffSMToGo2 != null)
         {
             MSCure(MSHediffSMToGo2, MSCheckAntinites3);

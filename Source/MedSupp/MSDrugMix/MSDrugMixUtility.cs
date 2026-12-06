@@ -5,7 +5,7 @@ using Verse;
 
 namespace MSDrugMix;
 
-public class MSDrugMixUtility
+public static class MSDrugMixUtility
 {
     [NoTranslate]
     private static readonly string ChemIconPath = "Things/Building/Misc/MSDrugMixer/UI/MSDrugsMixerChem_Icon";
